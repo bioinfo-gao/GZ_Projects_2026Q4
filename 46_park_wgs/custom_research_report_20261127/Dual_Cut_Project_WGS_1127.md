@@ -23,13 +23,12 @@ Abbreviations used throughout: **WGS** = whole-genome sequencing; **gRNA** = gui
 
 ## 2. Core Conclusions
 
-This section summarizes the practical conclusion for each clone; 
-The supporting evidence and inference are presented in the later sections:
-Section 3 lists what we measured, grouped by topic rather than by clone.
-Section 8.1 repeats each conclusion with the basis it rests o. 
-Section 8.2 names the delivered file behind each finding. 
-Section 8.3 states what these data cannot settle. 
-Section 8.4 pairs each open question with the experiment that would close it.
+**In one sentence:** Ctr_1, Ctr_2 and Ctr_3 provide a sound genomic background for use as comparison
+clones; Sample_3 and Sample_4 are pure single-allele deletion clones; and Sample_7 carries the 202 bp
+deletion on both alleles and is ready for use as a two-allele deletion positive control. The remaining
+four clones each require an action before use: Sample_1 and Sample_2 are mixed populations, Sample_5
+carries two different disrupting events rather than two identical deletions, and Sample_6 must be
+re-prepared before its genotype can be read.
 
 | Clone | What you have | What we suggest |
 | :--- | :--- | :---: |
@@ -52,6 +51,15 @@ clones and the three control clones are **not matched in karyotype**. The short 
 The most likely explanation is that the two sets were drawn from different subpopulations of the parental
 culture. Consequently, any difference between the two groups travels with lineage as well as with
 editing, and is reported throughout as **"segregating with the edit"** rather than as "caused by the edit."
+
+**Where the evidence for these conclusions is set out.** This section states the practical conclusion
+for each clone; the measurements and the inference behind them follow later in the report.
+Section 3 presents what was measured, grouped by topic rather than by clone.
+Section 8.1 gives, for each conclusion above, the specific measurement it rests on.
+Section 8.2 names the delivered file behind each finding, so that every statement can be checked
+against the data.
+Section 8.3 defines the boundary of these data — the questions they cannot settle.
+Section 8.4 pairs each open question with the experiment that would close it.
 
 ---
 
