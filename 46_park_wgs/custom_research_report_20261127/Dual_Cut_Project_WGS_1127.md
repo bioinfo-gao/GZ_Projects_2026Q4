@@ -23,12 +23,21 @@ Abbreviations used throughout: **WGS** = whole-genome sequencing; **gRNA** = gui
 
 ## 2. Core Conclusions
 
-**In one sentence:** Ctr_1, Ctr_2 and Ctr_3 provide a sound genomic background for use as comparison
-clones; Sample_3 and Sample_4 are pure single-allele deletion clones; and Sample_7 carries the 202 bp
-deletion on both alleles and is ready for use as a two-allele deletion positive control. The remaining
-four clones each require an action before use: Sample_1 and Sample_2 are mixed populations, Sample_5
-carries two different disrupting events rather than two identical deletions, and Sample_6 must be
-re-prepared before its genotype can be read.
+**In one sentence:** Ctr_1, Ctr_2 and Ctr_3 provide a sound genomic background for use as comparison clones; 
+Sample_3 and Sample_4 are pure single-allele deletion clones; and Sample_7 carries the 202 bp deletion on 
+both alleles and is ready for use as a two-allele deletion positive control. 
+
+
+The remaining four clones each require an action before use: Sample_1 and Sample_2 are mixed populations, Sample_5
+carries two different disrupting events rather than two identical deletions, and Sample_6 must be re-prepared before 
+its genotype can be read.
+
+**One fact to carry into every group-level statement below.** The seven edited clones and the three
+control clones are **not matched in karyotype**: the short arm of chromosome 12 (chr12p) is present in
+**four copies in all seven edited clones and in two copies in all three controls** (Section 7.5). The
+clone-by-clone genotypes in the table are unaffected by this; it bears on the two group comparisons
+stated after the table and on everything in Section 7.5.
+
 
 | Clone | What you have | What we suggest |
 | :--- | :--- | :---: |
@@ -45,12 +54,13 @@ re-prepared before its genotype can be read.
 sites the two gRNAs could plausibly reach, and **no increase in new variation** in the edited clones
 relative to the controls.
 
-**One finding that affects how every group comparison in this report should be read:** the seven edited
-clones and the three control clones are **not matched in karyotype**. The short arm of chromosome 12
-(chr12p) is present in **four copies in all seven edited clones and in two copies in all three controls**.
-The most likely explanation is that the two sets were drawn from different subpopulations of the parental
-culture. Consequently, any difference between the two groups travels with lineage as well as with
-editing, and is reported throughout as **"segregating with the edit"** rather than as "caused by the edit."
+**How that karyotype difference is handled in this report.** The most likely explanation is that the two
+sets of clones were drawn from different subpopulations of the parental culture. Any difference between
+the two groups therefore travels with lineage as well as with editing, and is reported throughout as
+**"segregating with the edit"** rather than as "caused by the edit." The three control clones are
+equivalent to one another on this point — each carries two copies of chr12p, and outside chromosome 12
+each shows one to five copy-number segments against the ten-clone median — so the mismatch cannot be
+removed by selecting a subset of them.
 
 **Where the evidence for these conclusions is set out.** This section states the practical conclusion
 for each clone; the measurements and the inference behind them follow later in the report.
