@@ -276,7 +276,26 @@ copies in all seven edited clones and two copies in all three controls.** This w
 methods that fail in different ways: sequencing depth relative to the ten-clone median, and allele ratios
 at heterozygous sites. The allele-ratio evidence is shown in Figure 4 — median BAF 0.232–0.260 in edited
 clones (the 3:1 ratio expected from four copies) against 0.417–0.423 in controls, while chr12q and
-chromosome 7 show no difference between the groups.
+chromosome 7 show no difference between the groups. The boundary of the difference is the centromere:
+the depth step falls at chr12:34.80–34.85 Mb, against a centromere that begins at 34.77 Mb, and no
+copy-number segment in any control clone crosses into chr12q.
+
+One 1.68 Mb stretch inside chr12p behaves differently, and it is worth stating precisely. At
+chr12:24,300,000–25,980,000 — 4.7% of the arm, carrying KRAS, BCAT1 and SOX5 — the three control clones
+hold **three** copies rather than two, while the edited clones hold four there as they do across the rest
+of the arm. The two groups still differ in this stretch, but by one copy instead of two. Three
+measurements place it at three copies: the segmented depth ratio (−0.367, −0.406 and −0.386 for Ctr_1,
+Ctr_2 and Ctr_3, against −0.415 expected for three copies out of four); each control's depth in the
+stretch against its own chr12q (1.50, 1.45 and 1.47, against 1.50 expected); and the allele ratio
+(median B-allele fraction 0.340 over 24 heterozygous sites, against 0.333 expected for a 2:1 ratio, and
+0.429 at the equivalent sites elsewhere on the arm). The allele-ratio panel is sparse over so short an
+interval, so it fixes the direction while the depth measurements carry the quantity.
+
+This stretch tightens the reading of the karyotype difference rather than loosening it. Were the two sets
+of clones separated only by two additional copies of chr12p, the edited clones would hold five copies
+here; they hold four. The copy-number history of each set therefore cannot be derived from the other by a
+single event — which is what is expected if the two sets were drawn from different subpopulations of the
+parental culture, and not what editing at a chromosome 3 locus would produce.
 
 Joint variant calling produced 7,308,235 variant sites, of which 5,679,637 passed filtering and 45,247
 carry a ClinVar annotation. After requiring a variant to be present in exactly one clone and confirmed
