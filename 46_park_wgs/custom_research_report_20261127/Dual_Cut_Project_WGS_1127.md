@@ -1,4 +1,4 @@
-# Dual Cut Project — Whole-Genome Sequencing of Ten RPE-1 Clones
+Dual Cut Project — Whole-Genome Sequencing of Ten RPE-1 Clones
 
 **Report Date:** 2026-11-27
 **Prepared by:** Zhen Gao, PhD, Principal Bioinformatics Scientist, Athenomics
@@ -11,7 +11,6 @@
 ## 1. Objectives
 
 This round answers the three questions set out in your questionnaire:
-
 1. **Genome-wide off-target analysis** — did the dual guide RNA (gRNA) pair cut anywhere other than the intended site?
 2. **Confirmation of the intended ~200 bp deletion** at the PPP1R2 target, clone by clone.
 3. **Any further changes attributable to the CRISPR system** — whether the edited clones carry more new variation than clones that went through the same procedure without acquiring the deletion.
@@ -23,13 +22,12 @@ Abbreviations used throughout: **WGS** = whole-genome sequencing; **gRNA** = gui
 
 ## 2. Core Conclusions
 
-**In one sentence:** Ctr_1, Ctr_2 and Ctr_3 provide a sound genomic background for use as comparison clones; 
-Sample_3 and Sample_4 are pure single-allele deletion clones; and Sample_7 carries the 202 bp deletion on 
-both alleles and is ready for use as a two-allele deletion positive control. 
-
+**In one sentence:** Ctr_1, Ctr_2 and Ctr_3 provide a sound genomic background for use as comparison clones;
+Sample_3 and Sample_4 are pure single-allele deletion clones; and Sample_7 carries the 202 bp deletion on
+both alleles and is ready for use as a two-allele deletion positive control.
 
 The remaining four clones each require an action before use: Sample_1 and Sample_2 are mixed populations, Sample_5
-carries two different disrupting events rather than two identical deletions, and Sample_6 must be re-prepared before 
+carries two different disrupting events rather than two identical deletions, and Sample_6 must be re-prepared before
 its genotype can be read.
 
 **One fact to carry into every group-level statement below.** The seven edited clones and the three
@@ -38,17 +36,16 @@ control clones are **not matched in karyotype**: the short arm of chromosome 12 
 clone-by-clone genotypes in the table are unaffected by this; it bears on the two group comparisons
 stated after the table and on everything in Section 7.5.
 
-
-| Clone | What you have | What we suggest |
-| :--- | :--- | :---: |
-| **Ctr_1, Ctr_2, Ctr_3** | No trace of the 202 bp deletion. Both copies of PPP1R2 are intact. | Usable as your comparison clones, with the caveat in Section 8.3 that they were CRISPR-treated as well. |
-| **Sample_1** | The deletion is present, but only in about **29%** of the cells in the vial — this is a mixed population, not a pure clone. | Re-clone from a single cell before using it for phenotype work. |
-| **Sample_2** | Same situation: the deletion is present in about **32%** of cells. | Re-clone before use. |
-| **Sample_3** | One of the two copies carries the deletion; the clone behaves as a clean heterozygote. | Ready to use as a single-allele clone. |
-| **Sample_4** | One of the two copies carries the deletion; clean heterozygote. | Ready to use as a single-allele clone. |
-| **Sample_5** | **Not two deleted copies.** One copy carries the 202 bp deletion; the other carries an **8 bp deletion** at the first cut site. Both copies are disrupted — and both are predicted to lose the protein — but by two different events. | Usable if "both copies disrupted" is what you need; not usable if the experiment requires two identical deletions. |
-| **Sample_6** | The target region is contaminated by what looks like a PCR product (amplicon) of the same locus: ~16× more reads there than in any other clone. **The genotype cannot be read at face value**, and the contamination also inflates the vector signal for this clone. | Re-extract DNA from a fresh culture and re-check this clone before using it. |
-| **Sample_7** | Both copies carry the 202 bp deletion, cleanly. | Ready to use as a two-allele clone. |
+| Clone                         | What you have                                                                                                                                                                                                                                                               |                                                  What we suggest                                                  |
+| :---------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------: |
+| **Ctr_1, Ctr_2, Ctr_3** | No trace of the 202 bp deletion. Both copies of PPP1R2 are intact.                                                                                                                                                                                                          |      Usable as your comparison clones, with the caveat in Section 8.3 that they were CRISPR-treated as well.      |
+| **Sample_1**            | The deletion is present, but only in about **29%** of the cells in the vial — this is a mixed population, not a pure clone.                                                                                                                                          |                          Re-clone from a single cell before using it for phenotype work.                          |
+| **Sample_2**            | Same situation: the deletion is present in about **32%** of cells.                                                                                                                                                                                                    |                                                Re-clone before use.                                                |
+| **Sample_3**            | One of the two copies carries the deletion; the clone behaves as a clean heterozygote.                                                                                                                                                                                      |                                       Ready to use as a single-allele clone.                                       |
+| **Sample_4**            | One of the two copies carries the deletion; clean heterozygote.                                                                                                                                                                                                             |                                       Ready to use as a single-allele clone.                                       |
+| **Sample_5**            | **Not two deleted copies.** One copy carries the 202 bp deletion; the other carries an **8 bp deletion** at the first cut site. Both copies are disrupted — and both are predicted to lose the protein — but by two different events.                         | Usable if "both copies disrupted" is what you need; not usable if the experiment requires two identical deletions. |
+| **Sample_6**            | The target region is contaminated by what looks like a PCR product (amplicon) of the same locus: ~16× more reads there than in any other clone. **The genotype cannot be read at face value**, and the contamination also inflates the vector signal for this clone. |                    Re-extract DNA from a fresh culture and re-check this clone before using it.                    |
+| **Sample_7**            | Both copies carry the 202 bp deletion, cleanly.                                                                                                                                                                                                                             |                                        Ready to use as a two-allele clone.                                        |
 
 **Across all ten clones:** we found **no evidence of off-target cutting** at any of the 1,584 candidate
 sites the two gRNAs could plausibly reach, and **no increase in new variation** in the edited clones
@@ -99,18 +96,18 @@ Section 8.4 pairs each open question with the experiment that would close it.
 
 ## 4. Sample Information
 
-| Clone | Role | Expected genotype (your gel/Sanger) | Read pairs sequenced | Raw depth | Usable depth |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| Ctr_1 | Control | no deletion | 576,728,998 | 53.8× | 27.6× |
-| Ctr_2 | Control | no deletion | 544,862,727 | 50.8× | 23.4× |
-| Ctr_3 | Control | no deletion | 497,440,989 | 46.4× | 25.6× |
-| Sample_1 | Edited | single-allele deletion | 567,126,162 | 52.9× | 25.6× |
-| Sample_2 | Edited | single-allele deletion | 560,871,311 | 52.3× | 22.7× |
-| Sample_3 | Edited | single-allele deletion | 596,138,972 | 55.6× | 32.8× |
-| Sample_4 | Edited | single-allele deletion | 535,487,760 | 50.0× | 24.6× |
-| Sample_5 | Edited | both alleles deleted | 499,253,985 | 46.6× | 24.7× |
-| Sample_6 | Edited | both alleles deleted | 675,460,326 | 63.0× | 20.7× |
-| Sample_7 | Edited | both alleles deleted | 569,098,815 | 53.1× | 28.2× |
+| Clone    |  Role  | Expected genotype (your gel/Sanger) | Read pairs sequenced | Raw depth | Usable depth |
+| :------- | :-----: | :---------------------------------: | :------------------: | :-------: | :----------: |
+| Ctr_1    | Control |             no deletion             |     576,728,998     |  53.8×  |    27.6×    |
+| Ctr_2    | Control |             no deletion             |     544,862,727     |  50.8×  |    23.4×    |
+| Ctr_3    | Control |             no deletion             |     497,440,989     |  46.4×  |    25.6×    |
+| Sample_1 | Edited |       single-allele deletion       |     567,126,162     |  52.9×  |    25.6×    |
+| Sample_2 | Edited |       single-allele deletion       |     560,871,311     |  52.3×  |    22.7×    |
+| Sample_3 | Edited |       single-allele deletion       |     596,138,972     |  55.6×  |    32.8×    |
+| Sample_4 | Edited |       single-allele deletion       |     535,487,760     |  50.0×  |    24.6×    |
+| Sample_5 | Edited |        both alleles deleted        |     499,253,985     |  46.6×  |    24.7×    |
+| Sample_6 | Edited |        both alleles deleted        |     675,460,326     |  63.0×  |    20.7×    |
+| Sample_7 | Edited |        both alleles deleted        |     569,098,815     |  53.1×  |    28.2×    |
 
 **Two depth figures are given because they answer different questions.** *Raw depth* is total sequence
 produced divided by genome size — this is the figure the 45× order refers to, and every clone exceeded it.
@@ -128,13 +125,13 @@ individual (pairwise agreement 99.73–99.81%) and that none carries detectable 
 
 ## 5. Analysis Rationale and Decision Criteria
 
-| Question | How it was decided | Threshold used |
-| :--- | :--- | :---: |
-| Is the deletion present? | Reads that span the join between the two cut sites, counted separately at each cut site. Combining the two cut sites would hide a clone carrying a deletion on one copy and a small indel on the other — which is exactly what Sample_5 turned out to be. | ≥20 bp of the read matching the far side of the deletion, ≥90% sequence agreement |
-| How many copies carry it? | Two independent estimates that fail in different ways: sequencing depth across the deleted interval, and the proportion of junction reads among all reads crossing the cut site. | Agreement between the two estimates |
-| Was anything cut off-target? | Every site in the genome matching either gRNA with up to 4 mismatches, then read-level inspection at each one. | ≥3 distinct reads showing an indel or a cut-site break, and ≥10% of reads at that position |
-| Is a vector integration new? | The genomic breakpoints found in a clone are compared with those shared by all ten clones (inherited from the parental line). | ≥2 independent reads; read support compared against the two known parental sites |
-| Do edited clones carry more new variation? | Variants private to one clone — present in that clone and confirmed absent, with adequate coverage, in all nine others. | Quality ≥20, depth ≥10, allele balance ≥0.25; the other nine clones must each have ≥10 reads supporting the reference |
+| Question                                   | How it was decided                                                                                                                                                                                                                                         |                                                      Threshold used                                                      |
+| :----------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-----------------------------------------------------------------------------------------------------------------------: |
+| Is the deletion present?                   | Reads that span the join between the two cut sites, counted separately at each cut site. Combining the two cut sites would hide a clone carrying a deletion on one copy and a small indel on the other — which is exactly what Sample_5 turned out to be. |                    ≥20 bp of the read matching the far side of the deletion, ≥90% sequence agreement                    |
+| How many copies carry it?                  | Two independent estimates that fail in different ways: sequencing depth across the deleted interval, and the proportion of junction reads among all reads crossing the cut site.                                                                           |                                            Agreement between the two estimates                                            |
+| Was anything cut off-target?               | Every site in the genome matching either gRNA with up to 4 mismatches, then read-level inspection at each one.                                                                                                                                             |               ≥3 distinct reads showing an indel or a cut-site break, and ≥10% of reads at that position               |
+| Is a vector integration new?               | The genomic breakpoints found in a clone are compared with those shared by all ten clones (inherited from the parental line).                                                                                                                              |                     ≥2 independent reads; read support compared against the two known parental sites                     |
+| Do edited clones carry more new variation? | Variants private to one clone — present in that clone and confirmed absent, with adequate coverage, in all nine others.                                                                                                                                   | Quality ≥20, depth ≥10, allele balance ≥0.25; the other nine clones must each have ≥10 reads supporting the reference |
 
 A note on the last row: because each clone was expanded separately from a single cell, every clone
 accumulates its own private variants during culture. Attributing any individual variant to CRISPR is not
@@ -189,16 +186,16 @@ The deletion removes **chr3:195,542,948–195,543,149 (202 bp)**, joining at chr
 chr3:195,543,150 with one shared base (C) at the junction. The same breakpoints were found in every clone
 carrying the deletion.
 
-| Clone | Junction reads | Deleted-allele fraction (cut 1 / cut 2) | Reading |
-| :--- | :---: | :---: | :---: |
-| Ctr_1 / Ctr_2 / Ctr_3 | 0 / 0 / 0 | 0.00 / 0.00 | No deletion; 12–25 intact reads per cut site confirm coverage |
-| Sample_1 | 6 | 0.29 / 0.32 | Deletion present in ~29% of cells |
-| Sample_2 | 4 | 0.33 / 0.24 | Deletion present in ~32% of cells |
-| Sample_3 | 20 | 0.54 / 0.61 | One of two copies |
-| Sample_4 | 8 | 0.67 / 0.50 | One of two copies |
-| Sample_5 | 13 | 1.00 / 0.50 | One copy deleted; the other carries an 8 bp deletion at cut 1, chr3:195,542,947–195,542,954 (12 reads) |
-| Sample_6 | 8,379 | 1.00 / 1.00 | Not interpretable — see below |
-| Sample_7 | 22 | 1.00 / 1.00 | Both copies deleted |
+| Clone                 | Junction reads | Deleted-allele fraction (cut 1 / cut 2) |                                                 Reading                                                 |
+| :-------------------- | :------------: | :-------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
+| Ctr_1 / Ctr_2 / Ctr_3 |   0 / 0 / 0   |               0.00 / 0.00               |                     No deletion; 12–25 intact reads per cut site confirm coverage                     |
+| Sample_1              |       6       |               0.29 / 0.32               |                                    Deletion present in ~29% of cells                                    |
+| Sample_2              |       4       |               0.33 / 0.24               |                                    Deletion present in ~32% of cells                                    |
+| Sample_3              |       20       |               0.54 / 0.61               |                                            One of two copies                                            |
+| Sample_4              |       8       |               0.67 / 0.50               |                                            One of two copies                                            |
+| Sample_5              |       13       |               1.00 / 0.50               | One copy deleted; the other carries an 8 bp deletion at cut 1, chr3:195,542,947–195,542,954 (12 reads) |
+| Sample_6              |     8,379     |               1.00 / 1.00               |                                     Not interpretable — see below                                     |
+| Sample_7              |       22       |               1.00 / 1.00               |                                           Both copies deleted                                           |
 
 **Sample_6.** The target window contains 19,620 reads against 982–1,290 in every other clone, and
 sequencing depth *rises* inside the supposedly deleted interval instead of falling. This is the signature
@@ -217,12 +214,12 @@ same answer (0.29 and 0.32), which is why the result is not attributed to a quir
 intended site, recovered by all three spacer versions as required). Median coverage at candidate sites was
 28 reads.
 
-| Evidence pattern | Sites |
-| :--- | :---: |
-| No evidence in any clone | 1,556 |
-| Present in both edited and control clones (background) | 20 |
-| Edited clones only | 7 |
-| Control clones only | 1 |
+| Evidence pattern                                       | Sites |
+| :----------------------------------------------------- | :---: |
+| No evidence in any clone                               | 1,556 |
+| Present in both edited and control clones (background) |  20  |
+| Edited clones only                                     |   7   |
+| Control clones only                                    |   1   |
 
 The smallest p-value across all 1,584 sites was 0.18; with seven edited and three control clones the
 smallest value obtainable is 0.008, so nothing approached significance. The seven edited-only sites were
@@ -249,13 +246,13 @@ and control clones).
 
 ### 7.4 Vector sequence
 
-| Measurement | Result | Reading |
-| :--- | :--- | :---: |
-| Two integration sites inherited from the parental line | Found in all 10 clones | Positive control passed; these are pre-existing, not new |
-| Vector–genome junctions in the plasmid backbone | 0 in all 10 clones (18–51 per clone in the expression cassette) | Negative control passed; **no backbone is integrated** |
-| Cas9 coding sequence (unique to the Cas9-EGFP plasmid) | 0.000–0.231 copies | That plasmid is not present, consistent with Cas9 supplied as RNP |
-| mCherry coding sequence (unique to the reporter) | 0.62–2.68 copies (Sample_6: 45.97) | The inherited reporter; Sample_6 inflated by the contamination in Section 7.1 |
-| Plasmid backbone (ori + AmpR), shared by both plasmids | 0.57–11.64 copies (Sample_6: 36.78) | Backbone **DNA is present** but not integrated: residual free plasmid in the preparation |
+| Measurement                                            | Result                                                           |                                            Reading                                            |
+| :----------------------------------------------------- | :--------------------------------------------------------------- | :--------------------------------------------------------------------------------------------: |
+| Two integration sites inherited from the parental line | Found in all 10 clones                                           |                    Positive control passed; these are pre-existing, not new                    |
+| Vector–genome junctions in the plasmid backbone       | 0 in all 10 clones (18–51 per clone in the expression cassette) |                  Negative control passed; **no backbone is integrated**                  |
+| Cas9 coding sequence (unique to the Cas9-EGFP plasmid) | 0.000–0.231 copies                                              |               That plasmid is not present, consistent with Cas9 supplied as RNP               |
+| mCherry coding sequence (unique to the reporter)       | 0.62–2.68 copies (Sample_6: 45.97)                              |         The inherited reporter; Sample_6 inflated by the contamination in Section 7.1         |
+| Plasmid backbone (ori + AmpR), shared by both plasmids | 0.57–11.64 copies (Sample_6: 36.78)                             | Backbone **DNA is present** but not integrated: residual free plasmid in the preparation |
 
 **Backbone sequence is present in the libraries, but it is not part of the genome.** Every clone carries
 backbone DNA at 0.57–11.64 copy-equivalents (Sample_6: 36.78), yet not one of the 268 vector–genome
@@ -284,10 +281,10 @@ Joint variant calling produced 7,308,235 variant sites, of which 5,679,637 passe
 carry a ClinVar annotation. After requiring a variant to be present in exactly one clone and confirmed
 absent with adequate coverage in the other nine, **27,644 private variants** remained.
 
-| Group | Private SNVs | Private indels | Total |
-| :--- | :---: | :---: | :---: |
-| Controls (n = 3) | 622–1,463 | 644–2,353 | 1,266–3,816 |
-| Edited (n = 7) | 836–2,129 | 707–3,403 | 1,795–5,532 |
+| Group            | Private SNVs | Private indels |    Total    |
+| :--------------- | :----------: | :------------: | :----------: |
+| Controls (n = 3) |  622–1,463  |   644–2,353   | 1,266–3,816 |
+| Edited (n = 7)   |  836–2,129  |   707–3,403   | 1,795–5,532 |
 
 Neither comparison is significant (SNVs p = 0.15, indels p = 0.64, total p = 0.45). The highest counts in
 both groups belong to the clones with the highest duplicate rates (Ctr_2 at 12.1%, Sample_2 at 15.2%,
@@ -300,36 +297,36 @@ Sample_6 at 34.7%), so part of the spread between clones reflects library prepar
 
 ### 8.1 Conclusions by clone, with the basis for each
 
-| Clone | Conclusion | Basis |
-| :--- | :--- | :---: |
-| Ctr_1–Ctr_3 | No deletion on either copy | 0 junction reads with 12–25 intact reads per cut site |
-| Sample_1 | Single-allele deletion, ~29% of cells | Two independent estimates agree (0.29 and 0.29–0.32) |
-| Sample_2 | Single-allele deletion, ~32% of cells | Two independent estimates agree (0.32 and 0.24–0.33) |
-| Sample_3 | Single-allele deletion, clean | Fractions 0.54/0.61, 20 junction reads |
-| Sample_4 | Single-allele deletion, clean | Fractions 0.67/0.50, 8 junction reads |
-| Sample_5 | One copy deleted + one copy with an 8 bp deletion at cut 1 | Cut 1: 0 intact reads, 12 reads carrying an indel; cut 2: 13 intact reads |
-| Sample_6 | Genotype not determinable from this DNA preparation | 19,620 reads in the window; depth rises inside the deleted interval |
-| Sample_7 | Both copies deleted | Fractions 1.00/1.00, 22 junction reads, 0 intact reads at either cut site |
-| All ten | No off-target cutting detected | 1,584 candidates, smallest p = 0.18, no recurrent indel among the 7 edited-only sites |
-| All ten | No new vector integration detected | Backbone 0.00 copies; the 2 inherited sites present in all 10 |
-| Edited vs control | No increase in new variation | SNVs p = 0.15, indels p = 0.64, SVs p = 0.38 |
+| Clone             | Conclusion                                                 |                                         Basis                                         |
+| :---------------- | :--------------------------------------------------------- | :-----------------------------------------------------------------------------------: |
+| Ctr_1–Ctr_3      | No deletion on either copy                                 |                0 junction reads with 12–25 intact reads per cut site                |
+| Sample_1          | Single-allele deletion, ~29% of cells                      |                 Two independent estimates agree (0.29 and 0.29–0.32)                 |
+| Sample_2          | Single-allele deletion, ~32% of cells                      |                 Two independent estimates agree (0.32 and 0.24–0.33)                 |
+| Sample_3          | Single-allele deletion, clean                              |                        Fractions 0.54/0.61, 20 junction reads                        |
+| Sample_4          | Single-allele deletion, clean                              |                         Fractions 0.67/0.50, 8 junction reads                         |
+| Sample_5          | One copy deleted + one copy with an 8 bp deletion at cut 1 |       Cut 1: 0 intact reads, 12 reads carrying an indel; cut 2: 13 intact reads       |
+| Sample_6          | Genotype not determinable from this DNA preparation        |          19,620 reads in the window; depth rises inside the deleted interval          |
+| Sample_7          | Both copies deleted                                        |       Fractions 1.00/1.00, 22 junction reads, 0 intact reads at either cut site       |
+| All ten           | No off-target cutting detected                             | 1,584 candidates, smallest p = 0.18, no recurrent indel among the 7 edited-only sites |
+| All ten           | No new vector integration detected                         |             Backbone 0.00 copies; the 2 inherited sites present in all 10             |
+| Edited vs control | No increase in new variation                               |                     SNVs p = 0.15, indels p = 0.64, SVs p = 0.38                     |
 
 ### 8.2 Practical reading, with the delivered file behind each statement
 
-| Statement | Where the evidence is |
-| :--- | :--- |
-| The deletion is 202 bp and identical across clones | `on_target/junction.tsv`, `on_target/ontarget_summary.tsv` |
-| Sample_1 and Sample_2 are mixed populations | `on_target/ontarget_summary.tsv`, columns `deleted_allele_frac_CUT1/2` |
-| Sample_5 carries two different events, not two deletions | `on_target/indels_near_cutsites.tsv` |
-| Sample_6 is contaminated at the target locus | `on_target/ontarget_summary.tsv`, column `reads_in_window` |
-| No off-target cutting | `off_target/offtarget_evidence_n10.tsv`, `off_target/treated_only_sites_reads.tsv` |
-| The five pseudogene sites were covered and negative | `off_target/paired_cut_offtargets_n10.tsv` |
-| No new vector integration | `vector/stage3_summary.json`, `vector/integration_sharing_n10.tsv` |
-| No backbone is integrated | `vector/backbone_junction_crosscheck.tsv` (backbone vs cassette junctions per clone) |
-| Backbone DNA present as free plasmid | `vector/backbone_copies_single_reference.tsv`, `vector/backbone_free_dna_context.tsv` |
-| Cas9 plasmid absent | `vector/pMSCV_only_copies.tsv` |
-| chr12p differs between the groups | `copy_number/chr12p_baf_crosscheck.tsv` |
-| No increase in private variants | `variants/private_burden_per_sample.tsv`, `variants/private_sv_per_sample.tsv` |
+| Statement                                                | Where the evidence is                                                                     |
+| :------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
+| The deletion is 202 bp and identical across clones       | `on_target/junction.tsv`, `on_target/ontarget_summary.tsv`                            |
+| Sample_1 and Sample_2 are mixed populations              | `on_target/ontarget_summary.tsv`, columns `deleted_allele_frac_CUT1/2`                |
+| Sample_5 carries two different events, not two deletions | `on_target/indels_near_cutsites.tsv`                                                    |
+| Sample_6 is contaminated at the target locus             | `on_target/ontarget_summary.tsv`, column `reads_in_window`                            |
+| No off-target cutting                                    | `off_target/offtarget_evidence_n10.tsv`, `off_target/treated_only_sites_reads.tsv`    |
+| The five pseudogene sites were covered and negative      | `off_target/paired_cut_offtargets_n10.tsv`                                              |
+| No new vector integration                                | `vector/stage3_summary.json`, `vector/integration_sharing_n10.tsv`                    |
+| No backbone is integrated                                | `vector/backbone_junction_crosscheck.tsv` (backbone vs cassette junctions per clone)    |
+| Backbone DNA present as free plasmid                     | `vector/backbone_copies_single_reference.tsv`, `vector/backbone_free_dna_context.tsv` |
+| Cas9 plasmid absent                                      | `vector/pMSCV_only_copies.tsv`                                                          |
+| chr12p differs between the groups                        | `copy_number/chr12p_baf_crosscheck.tsv`                                                 |
+| No increase in private variants                          | `variants/private_burden_per_sample.tsv`, `variants/private_sv_per_sample.tsv`        |
 
 ### 8.3 What these data cannot settle
 
@@ -353,48 +350,48 @@ Sample_6 at 34.7%), so part of the spread between clones reflects library prepar
 9. **Base quality score recalibration was not applied** (no training resources on this platform), so
    variant quality values are as produced by the sequencer.
 10. **Coding consequences are predictions from the gene annotation, not measurements.** That the 202 bp
-   deletion removes the start codon and the first 26 codons, and that Sample_5's 8 bp deletion shifts the
-   reading frame from residue 25 (predicting a 45-residue product against 205 in the normal protein),
-   follows from the GENCODE v45 annotation of PPP1R2 (transcript ENST00000618156.5). No protein or RNA was
-   measured in this project, so whether either allele still yields a product is not settled by these data.
+    deletion removes the start codon and the first 26 codons, and that Sample_5's 8 bp deletion shifts the
+    reading frame from residue 25 (predicting a 45-residue product against 205 in the normal protein),
+    follows from the GENCODE v45 annotation of PPP1R2 (transcript ENST00000618156.5). No protein or RNA was
+    measured in this project, so whether either allele still yields a product is not settled by these data.
 
 ### 8.4 Suggested next steps
 
-| Open question | Experiment that would answer it |
-| :--- | :---: |
-| Is Sample_6 edited on both copies? | Re-extract DNA from a fresh culture of Sample_6 and repeat PCR plus Sanger sequencing across the target, keeping the PCR product physically separate from the DNA preparation |
-| Are Sample_1 and Sample_2 usable? | Re-clone each from a single cell, then genotype the daughter clones |
-| Does either Sample_5 allele still make a protein? | The second allele is already identified (8 bp deletion at cut 1, Section 7.1); a protein blot would show whether either allele yields a product |
-| Does the chr12p difference matter for your phenotype? | Karyotype or digital PCR on the parental culture and on both sets of clones |
-| Would a deeper off-target search change the answer? | A higher sequencing depth on the current clones would raise sensitivity for low-frequency events at the same candidate sites |
+| Open question                                         |                                                                        Experiment that would answer it                                                                        |
+| :---------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| Is Sample_6 edited on both copies?                    | Re-extract DNA from a fresh culture of Sample_6 and repeat PCR plus Sanger sequencing across the target, keeping the PCR product physically separate from the DNA preparation |
+| Are Sample_1 and Sample_2 usable?                     |                                                      Re-clone each from a single cell, then genotype the daughter clones                                                      |
+| Does either Sample_5 allele still make a protein?     |                The second allele is already identified (8 bp deletion at cut 1, Section 7.1); a protein blot would show whether either allele yields a product                |
+| Does the chr12p difference matter for your phenotype? |                                                  Karyotype or digital PCR on the parental culture and on both sets of clones                                                  |
+| Would a deeper off-target search change the answer?   |                         A higher sequencing depth on the current clones would raise sensitivity for low-frequency events at the same candidate sites                         |
 
 ---
 
 ## 9. Deliverable Files
 
-| Folder | Contents |
-| :--- | :--- |
-| `Dual_Cut_Project_WGS_1127.md` | This report — the entry point; every other file below is referenced from this section |
-| `figures/` | Figures 1–7 (PDF) |
-| `qc/` | Per-clone alignment statistics, depth summaries, MultiQC report |
-| `identity/` | Pairwise genotype agreement matrix, contamination estimates |
-| `on_target/` | Deletion structure, per-clone evidence table, junction reads, indels at cut sites |
-| `off_target/` | Candidate site list, per-clone evidence, paired-cut sites, read-level inspection of edited-only sites |
-| `vector/` | Vector coverage and copy number (measured against each plasmid separately), integration junctions and their sharing across clones, and the backbone free-DNA analysis |
-| `copy_number/` | chr12p allele-ratio evidence, copy-number segments |
-| `variants/` | Joint variant calls, private-variant tables, private structural variants |
+| Folder                           | Contents                                                                                                                                                              |
+| :------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Dual_Cut_Project_WGS_1127.md` | This report — the entry point; every other file below is referenced from this section                                                                                |
+| `figures/`                     | Figures 1–7 (PDF)                                                                                                                                                    |
+| `qc/`                          | Per-clone alignment statistics, depth summaries, MultiQC report                                                                                                       |
+| `identity/`                    | Pairwise genotype agreement matrix, contamination estimates                                                                                                           |
+| `on_target/`                   | Deletion structure, per-clone evidence table, junction reads, indels at cut sites                                                                                     |
+| `off_target/`                  | Candidate site list, per-clone evidence, paired-cut sites, read-level inspection of edited-only sites                                                                 |
+| `vector/`                      | Vector coverage and copy number (measured against each plasmid separately), integration junctions and their sharing across clones, and the backbone free-DNA analysis |
+| `copy_number/`                 | chr12p allele-ratio evidence, copy-number segments                                                                                                                    |
+| `variants/`                    | Joint variant calls, private-variant tables, private structural variants                                                                                              |
 
 **Figures**
 
-| Figure | Shows |
-| :--- | :--- |
-| Figure 1 | Sequencing depth under both conventions, insert size, duplicate rate |
-| Figure 2 | Deleted-allele fraction and junction reads per clone |
-| Figure 3 | Sample identity matrix and cross-individual contamination estimates |
-| Figure 4 | chr12p copy number from allele ratios |
-| Figure 5 | Off-target evidence across 1,584 candidate sites |
+| Figure   | Shows                                                                     |
+| :------- | :------------------------------------------------------------------------ |
+| Figure 1 | Sequencing depth under both conventions, insert size, duplicate rate      |
+| Figure 2 | Deleted-allele fraction and junction reads per clone                      |
+| Figure 3 | Sample identity matrix and cross-individual contamination estimates       |
+| Figure 4 | chr12p copy number from allele ratios                                     |
+| Figure 5 | Off-target evidence across 1,584 candidate sites                          |
 | Figure 6 | Copy number of each plasmid's unique sequence, and of the shared backbone |
-| Figure 7 | Private SNVs, indels and structural variants per clone |
+| Figure 7 | Private SNVs, indels and structural variants per clone                    |
 
 ---
 
