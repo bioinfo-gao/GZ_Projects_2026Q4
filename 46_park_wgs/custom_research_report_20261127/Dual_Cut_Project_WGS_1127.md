@@ -1,4 +1,4 @@
-Dual Cut Project — Whole-Genome Sequencing of Ten RPE-1 Clones
+# Dual Cut Project — Whole-Genome Sequencing of Ten RPE-1 Clones
 
 **Report Date:** 2026-11-27
 **Prepared by:** Zhen Gao, PhD, Principal Bioinformatics Scientist, Athenomics
@@ -32,7 +32,8 @@ its genotype can be read.
 
 **One fact to carry into every group-level statement below.** The seven edited clones and the three
 control clones are **not matched in karyotype**: the short arm of chromosome 12 (chr12p) is present in
-**four copies in all seven edited clones and in two copies in all three controls** (Section 7.5). The
+**four copies in all seven edited clones and in two copies in all three controls**, apart from one
+1.68 Mb stretch of the arm where the controls carry three copies rather than two (Section 7.5). The
 clone-by-clone genotypes in the table are unaffected by this; it bears on the two group comparisons
 stated after the table and on everything in Section 7.5.
 
