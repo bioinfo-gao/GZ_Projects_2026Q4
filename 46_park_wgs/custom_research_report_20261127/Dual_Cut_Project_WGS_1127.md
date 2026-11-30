@@ -58,7 +58,9 @@ the two groups therefore travels with lineage as well as with editing, and is re
 **"segregating with the edit"** rather than as "caused by the edit." All three control clones are
 similar to one another and are in an equivalent position relative to the edited clones. Each carries two
 copies of chr12p, compared with four in every edited clone. Outside chromosome 12, each control clone
-differs from the median of all ten clones at one to five regions where DNA is gained or lost. Excluding
+differs from the median of all ten clones in only one or two small regions where DNA is gained
+(0.35–2.2 Mb in total, less than 0.1% of the genome). This is a low level and is comparable to the edited
+clones (0–2 regions each, excluding Sample_6). Excluding
 any of the control clones would therefore not remove the karyotype difference between the two groups.
 
 **Where the evidence for these conclusions is set out.** This section states the practical conclusion
@@ -293,7 +295,7 @@ are in Sample_6 (Figure 6).
 
 ### 7.5 Copy number and new variants
 
-Across the genome, one region differs systematically between the two groups: **chr12p is present at four
+Across the genome, the largest systematic difference between the two groups is on chr12p: **chr12p is present at four
 copies in all seven edited clones and two copies in all three controls.** This was established twice, by
 methods that fail in different ways: sequencing depth relative to the ten-clone median, and allele ratios
 at heterozygous sites. The allele-ratio evidence is shown in Figure 4 — median BAF 0.232–0.260 in edited
@@ -301,6 +303,11 @@ clones (the 3:1 ratio expected from four copies) against 0.417–0.423 in contro
 chromosome 7 show no difference between the groups. The boundary of the difference is the centromere:
 the depth step falls at chr12:34.80–34.85 Mb, against a centromere that begins at 34.77 Mb, and no
 copy-number segment in any control clone crosses into chr12q.
+
+A second, smaller marker separates the two sets in the same way. All three control clones carry extra DNA
+on chromosome 18 at about 8.3 Mb (chr18:8.31–8.65 Mb in Ctr_1 and Ctr_3; chr18:8.34–10.46 Mb in Ctr_2),
+and none of the seven edited clones carries any change in this region. Like chr12p, this is consistent
+with the two sets of clones having been drawn from different subpopulations of the parental culture.
 
 One 1.68 Mb stretch inside chr12p behaves differently, and it is worth stating precisely. At
 chr12:24,300,000–25,980,000 — 4.7% of the arm, carrying KRAS, BCAT1 and SOX5 — the three control clones
