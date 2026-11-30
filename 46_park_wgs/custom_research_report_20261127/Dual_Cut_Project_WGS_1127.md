@@ -85,12 +85,10 @@ Section 8.4 pairs each open question with the experiment that would close it.
    (i.e. background); 7 were seen only in edited clones and 1 only in a control clone. None reached
    statistical significance (smallest p = 0.18). Read-level inspection of those 7 positions — which fall
    at 6 distinct loci, two of them being the same locus reached by two versions of gRNA2 — found
-   **only one indel shared between
-   clones, and it is a mapping artifact rather than a repair product** — a 1 bp insertion lying 35 bp from
-   the predicted cut site, carried by control clones as well as edited ones, and supported only by
-   ambiguously placed reads (mapping quality 0, an 8 bp anchor). Every other indel at these loci was
-   confined to a single clone. A genuine cut site shows the opposite: the same repair product recurring
-   across independently derived clones, as the intended site does.
+   **no shared repair product**: the one indel shared between clones is a placement artifact that the
+   standard variant filters had already removed, and the other three were each confined to a single clone
+   (Section 7.2). A genuine cut site shows the opposite: the same repair product recurring across
+   independently derived clones, as the intended site does.
 3. **The two gRNAs can also pair up at five PPP1R2 pseudogenes elsewhere in the genome. None of them was cut.**
    All ten clones showed zero junction-spanning reads at those five sites, with 8–26 intact reads per cut
    site confirming the region was well covered.
@@ -242,12 +240,19 @@ possible break, and, separately, every insertion and deletion written into the
 alignments themselves (24 such reads out of the 5,559
 covering these loci).
 
+At these seven positions we deliberately examined every read, including those the standard
+variant-calling filters discard. The purpose is to avoid dismissing a real but weakly supported cut; the
+cost is that placement artifacts also come into view. The indel described next is one of those: the
+standard filters had already removed it, and it appears in no variant table in this delivery.
+
 **Only one indel is shared between clones, and it is a mapping artifact rather than a repair product.**
 At chr4:124,819,810 — 35 bp from the predicted cut site — a 1 bp insertion (G) is carried by nine of the
-ten clones, Ctr_1 and Ctr_3 included, which makes it background by the definition used above. All of its
-reads carry mapping quality 0, appear only as supplementary alignments, and anchor on 8 bp of matching
-sequence flanked by long soft clips: the hallmarks of a placement error, not of repair. The three
-remaining indels were each confined to a single clone (one each in Ctr_2, Ctr_3 and Sample_4). A genuine
+ten clones, Ctr_1 and Ctr_3 included, which makes it background by the definition used above. It is
+supported by 16 reads in all — one to three per clone — so its absence from Ctr_2 reflects how few reads
+carry it rather than any difference between the clones. All of its reads carry mapping quality 0, appear
+only as supplementary alignments, and anchor on 8 bp of matching sequence flanked by long soft clips:
+the hallmarks of a placement error, not of repair. The three remaining indels were each confined to a
+single clone (one each in Ctr_2, Ctr_3 and Sample_4). A genuine
 cut site produces the opposite pattern — the same repair product recurring across independently derived
 clones, as the intended site does. All seven carry four mismatches to the guide — the weakest class in the
 candidate list. We therefore read them as clone-specific background rather than as off-target activity
