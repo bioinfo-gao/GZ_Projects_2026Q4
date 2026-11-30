@@ -55,10 +55,11 @@ relative to the controls.
 **How that karyotype difference is handled in this report.** The most likely explanation is that the two
 sets of clones were drawn from different subpopulations of the parental culture. Any difference between
 the two groups therefore travels with lineage as well as with editing, and is reported throughout as
-**"segregating with the edit"** rather than as "caused by the edit." The three control clones are
-equivalent to one another on this point — each carries two copies of chr12p, and outside chromosome 12
-each shows one to five copy-number segments against the ten-clone median — so the mismatch cannot be
-removed by selecting a subset of them.
+**"segregating with the edit"** rather than as "caused by the edit." All three control clones are
+similar to one another and are in an equivalent position relative to the edited clones. Each carries two
+copies of chr12p, compared with four in every edited clone. Outside chromosome 12, each control clone
+differs from the median of all ten clones at one to five regions where DNA is gained or lost. Excluding
+any of the control clones would therefore not remove the karyotype difference between the two groups.
 
 **Where the evidence for these conclusions is set out.** This section states the practical conclusion
 for each clone; the measurements and the inference behind them follow later in the report.
