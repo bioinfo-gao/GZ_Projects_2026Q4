@@ -35,7 +35,6 @@ data universe
 
 import subprocess, re, sys, json
 from pathlib import Path
-from collections import defaultdict
 import pandas as pd
 
 PROJ = Path("/home/gao/projects_2026Q4/46_park_wgs")
@@ -180,8 +179,8 @@ def main():
         g = (df.groupby(["chrom", "cut_left", "guide", "indel_key", "indel_type", "length"])
                .agg(n_clones=("clone", "nunique"),
                     clones=("clone", lambda s: ",".join(sorted(set(s)))),
-                    n_reads=("qname", "nunique"),
-                    n_primary_reads=("qname", lambda s: len(s)),
+                    n_distinct_reads=("qname", "nunique"),
+                    n_alignment_records=("qname", "size"),
                     min_dist_to_cut=("dist_to_cut", "min"),
                     max_mapq=("mapq", "max"))
                .reset_index().sort_values("n_clones", ascending=False))

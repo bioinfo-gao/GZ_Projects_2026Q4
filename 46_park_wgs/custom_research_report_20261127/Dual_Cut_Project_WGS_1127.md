@@ -76,10 +76,13 @@ Section 8.4 pairs each open question with the experiment that would close it.
 1. **The intended deletion is exactly 202 bp and identical in every clone that carries it.** It removes
    chr3:195,542,948–195,543,149, with a single shared base (C) at the join — the signature of direct
    end-joining repair.
-2. **No off-target cutting was detected.** Of 1,584 candidate sites, 1,556 showed no evidence in any
-   clone; 20 showed the same low-level signal in both edited and control clones (i.e. background); 7 were
-   seen only in edited clones and 1 only in a control clone. None reached statistical significance
-   (smallest p = 0.18). Read-level inspection of these 7 loci found **only one indel shared between
+2. **No off-target cutting was detected.** The counts below are of *candidate positions* elsewhere in the
+   genome, not of clones, and none of them is the intended site on chr3. Of 1,584 candidate sites, 1,556
+   showed no evidence in any clone; 20 showed the same low-level signal in both edited and control clones
+   (i.e. background); 7 were seen only in edited clones and 1 only in a control clone. None reached
+   statistical significance (smallest p = 0.18). Read-level inspection of those 7 positions — which fall
+   at 6 distinct loci, two of them being the same locus reached by two versions of gRNA2 — found
+   **only one indel shared between
    clones, and it is a mapping artifact rather than a repair product** — a 1 bp insertion lying 35 bp from
    the predicted cut site, carried by control clones as well as edited ones, and supported only by
    ambiguously placed reads (mapping quality 0, an 8 bp anchor). Every other indel at these loci was
