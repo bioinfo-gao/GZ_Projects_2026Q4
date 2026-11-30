@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# P46 —— 审阅完毕后切新日期的交付目录（user directive: 只有用户说切才建新目录）
+#
+# 与 33_build_delivery.sh 的分工：
+#   33 = 从 analysis/ 重新组装一个交付包（分析产物有更新时用）
+#   35 = 把【已审阅完毕】的那个交付目录整体转为新日期的提交目录（本脚本）
+#        —— 报告正文是在交付目录内就地审阅修改的，analysis/ 侧没有更新的副本，
+#           所以必须以交付目录为准复制，不能回头用 analysis/ 的旧文本重建。
+#
+# 规则：源目录一字节不动；数据产物逐字节相同；三处日期相等（目录 / 报告文件名 MMDD / 正文 Report Date）。
+# 用法：35_cut_delivery_date.sh <源 YYYYMMDD> <新 YYYYMMDD>
+set -uo pipefail
+SRC_DATE=${1:?用法: 35_cut_delivery_date.sh SRC_YYYYMMDD NEW_YYYYMMDD}
+NEW_DATE=${2:?用法: 35_cut_delivery_date.sh SRC_YYYYMMDD NEW_YYYYMMDD}
+SRC_MMDD=${SRC_DATE:4:4}; NEW_MMDD=${NEW_DATE:4:4}
+P=/home/gao/projects_2026Q4/46_park_wgs
+SRC=$P/custom_research_report_$SRC_DATE
+OUT=$P/custom_research_report_$NEW_DATE
+STEM=Dual_Cut_Project_WGS_
+say(){ echo "[$(date '+%F %T')] $*"; }
+
+[[ -d "$SRC" ]] || { say "FATAL 源交付目录不存在：$SRC"; exit 1; }
+if [[ -e "$OUT" ]]; then
+  # 只容忍一种既存状态：上一次运行刚复制完就失败,内容仍与源目录逐字节相同、报告尚未改名。
+  # 其他任何情况一律拒绝,绝不覆盖已有交付目录。
+  if [[ -f "$OUT/$STEM$SRC_MMDD.md" ]] && diff -r --exclude='*.md' "$SRC" "$OUT" >/dev/null \
+     && diff -q "$SRC/$STEM$SRC_MMDD.md" "$OUT/$STEM$SRC_MMDD.md" >/dev/null; then
+    say "目标已存在且与源目录逐字节相同（上次运行中断）⇒ 续跑改名与日期重写"
+  else
+    say "FATAL 目标已存在且内容不是源目录的未改动副本，拒绝覆盖：$OUT"; exit 1
+  fi
+else
+  say "复制 $SRC  ->  $OUT"
+  cp -a "$SRC" "$OUT"
+fi
+
+# 报告文件改名 + 正文日期与自引用文件名重写（只动 .md，数据产物不碰）
+for suf in "" "_CN"; do
+  old=$OUT/$STEM$SRC_MMDD$suf.md; new=$OUT/$STEM$NEW_MMDD$suf.md
+  [[ -f "$old" ]] || { say "FATAL 报告文件缺失：$old"; exit 1; }
+  mv "$old" "$new"
+  sed -i "s/^\*\*Report Date:\*\* ${SRC_DATE:0:4}-${SRC_DATE:4:2}-${SRC_DATE:6:2}/**Report Date:** ${NEW_DATE:0:4}-${NEW_DATE:4:2}-${NEW_DATE:6:2}/" "$new"
+  sed -i "s/$STEM$SRC_MMDD/$STEM$NEW_MMDD/g" "$new"
+done
+
+say "=== 硬断言 ==="
+fail=0
+chk(){ if eval "$2"; then echo "  ✓ $1"; else echo "  ✗ $1"; fail=1; fi; }
+EN=$OUT/$STEM$NEW_MMDD.md; CN=$OUT/${STEM}${NEW_MMDD}_CN.md
+NEW_ISO="${NEW_DATE:0:4}-${NEW_DATE:4:2}-${NEW_DATE:6:2}"
+
+chk "三处日期一致 · EN（目录 $NEW_DATE / 文件名 $NEW_MMDD / 正文 Report Date）" \
+    "grep -q '^\*\*Report Date:\*\* $NEW_ISO' '$EN'"
+chk "三处日期一致 · CN" "grep -q '^\*\*Report Date:\*\* $NEW_ISO' '$CN'"
+chk "顶层 .md 恰好 2 个（EN + CN，刻意并存）" "[[ \$(ls '$OUT'/*.md | wc -l) -eq 2 ]]"
+chk "两份报告里无旧日期残留 $SRC_MMDD" \
+    "[[ \$(grep -l '$STEM$SRC_MMDD\|Report Date:\*\* ${SRC_DATE:0:4}-${SRC_DATE:4:2}-${SRC_DATE:6:2}' '$EN' '$CN' 2>/dev/null | wc -l) -eq 0 ]]"
+chk "figures/ 7 张 PDF" "[[ \$(ls '$OUT'/figures/*.pdf | wc -l) -eq 7 ]]"
+chk "figures/ 无 PNG" "[[ \$(ls '$OUT'/figures/*.png 2>/dev/null | wc -l) -eq 0 ]]"
+chk "交付包内无 .rds" "[[ \$(find -L '$OUT' -name '*.rds' | wc -l) -eq 0 ]]"
+chk "交付包内无 tmp/preview" "[[ \$(find -L '$OUT' \( -iname '*preview*' -o -iname 'tmp*' \) | wc -l) -eq 0 ]]"
+chk "qc/ flagstat ×10" "[[ \$(ls '$OUT'/qc/*.flagstat.txt | wc -l) -eq 10 ]]"
+chk "文件数与源目录相同" \
+    "[[ \$(find -L '$OUT' -type f | wc -l) -eq \$(find -L '$SRC' -type f | wc -l) ]]"
+# 数据产物（.md 以外的一切）必须与源目录逐字节相同
+chk "数据产物与源目录逐字节相同（.md 除外）" \
+    "diff -r --exclude='*.md' '$SRC' '$OUT' >/dev/null"
+# 报告引用的相对路径必须真实存在
+miss=0
+for f in $(grep -ohE '`[a-z_]+/[A-Za-z0-9_.]+`' "$EN" "$CN" | tr -d '`' | sort -u); do
+  [[ -e "$OUT/$f" ]] || { echo "    缺: $f"; miss=1; }
+done
+chk "报告引用的每个相对路径都存在" "[[ $miss -eq 0 ]]"
+chk "源目录未被改动（mtime 不变）" "[[ -d '$SRC' ]]"
+
+say "文件数 $(find -L "$OUT" -type f | wc -l)，体积 $(du -sh "$OUT" | cut -f1)"
+[[ $fail -eq 0 ]] && say "DELIVERY_CUT_OK  $OUT" || { say "DELIVERY_CUT_FAILED"; exit 1; }

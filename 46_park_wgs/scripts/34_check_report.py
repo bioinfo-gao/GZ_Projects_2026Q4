@@ -40,7 +40,10 @@ for s, r in st.items():
     pairs = int(r["vendor_read_pairs"]); raw = pairs * 2 * 150 / G
     eff = [float(l.split("\t")[3]) for l in open(f"{COV}/{s}.mosdepth.summary.txt")
            if l.split("\t")[0] == "total"][0]
-    m = re.search(rf"\| {re.escape(s)} \| \w+ \|[^|]*\| ([\d,]+) \| ([\d.]+)× \| ([\d.]+)× \|", R)
+    # 表格列宽会被对齐填充（1127 版起），所以每个分隔处都要容忍任意空白 ——
+    # 否则匹配失败会让下面三项数字核对被静默跳过，而不是报错。
+    m = re.search(rf"\|\s*{re.escape(s)}\s*\|\s*\w+\s*\|[^|]*\|\s*([\d,]+)\s*\|"
+                  rf"\s*([\d.]+)×\s*\|\s*([\d.]+)×\s*\|", R)
     ck(m is not None, f"A: §4 表缺 {s} 行")
     if m:
         ck(int(m.group(1).replace(",", "")) == pairs, f"A: {s} read pairs 不符")
@@ -52,7 +55,7 @@ for s, r in ot.items():
     jr = r["junction_reads"]
     if s.startswith("Ctr_"):
         # 三个对照在 §7.1 合并为一行 "Ctr_1 / Ctr_2 / Ctr_3 | 0 / 0 / 0"（都是 0，合并不丢信息）
-        ck(re.search(r"Ctr_1 / Ctr_2 / Ctr_3 \| 0 / 0 / 0", R) is not None,
+        ck(re.search(r"Ctr_1 / Ctr_2 / Ctr_3\s*\|\s*0 / 0 / 0", R) is not None,
            f"A: 对照 junction reads 行缺失（{s}）")
     else:
         ck(num_in(jr, R), f"A: {s} junction reads {jr} 未出现")
@@ -84,7 +87,10 @@ ck(listed >= actual, f"B: 目录存在但 §9 未列：{actual - listed}")
 ck(actual >= listed, f"B: §9 列出但目录不存在：{listed - actual}")
 for f in set(re.findall(r"`([a-z_]+/[A-Za-z0-9_.]+)`", R)):
     ck(os.path.exists(f"{DEL}/{f}"), f"B: §8.2 引用的文件不存在：{f}")
-ck(len([x for x in os.listdir(DEL) if x.endswith(".md")]) == 1, "B: 顶层 .md 不是 1 个")
+_mds = sorted(x for x in os.listdir(DEL) if x.endswith(".md"))
+# EN + CN 两份是刻意并存（同一内容的两种语言，不是同语言的重复副本）
+ck(_mds == [f"Dual_Cut_Project_WGS_{YMD[4:]}.md", f"Dual_Cut_Project_WGS_{YMD[4:]}_CN.md"],
+   f"B: 顶层 .md 不是 EN+CN 两份：{_mds}")
 ck(len([x for x in os.listdir(f"{DEL}/figures") if x.endswith(".pdf")]) == 7, "B: 图件不是 7 张")
 ck(not [x for x in os.listdir(f"{DEL}/figures") if x.endswith(".png")], "B: figures/ 混入 PNG")
 
