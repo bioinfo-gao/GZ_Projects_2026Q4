@@ -222,12 +222,12 @@ same answer (0.29 and 0.32), which is why the result is not attributed to a quir
 intended site, recovered by all three spacer versions as required). Median coverage at candidate sites was
 28 reads.
 
-| Evidence pattern                                       | Sites |
+| Evidence pattern                                       | Candidate sites |
 | :----------------------------------------------------- | :---: |
 | No evidence in any clone                               | 1,556 |
-| Present in both edited and control clones (background) |  20  |
-| Edited clones only                                     |   7   |
-| Control clones only                                    |   1   |
+| Signal in both edited and control clones (background)  |  20  |
+| Signal in edited clones only                           |   7   |
+| Signal in control clones only                          |   1   |
 
 The smallest p-value across all 1,584 sites was 0.18; with seven edited and three control clones the
 smallest value obtainable is 0.008, so nothing approached significance. The seven edited-only sites —
