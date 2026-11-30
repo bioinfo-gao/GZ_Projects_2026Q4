@@ -1,0 +1,5 @@
+chrom	cut_left	guide	indel_key	indel_type	length	n_clones	clones	n_distinct_reads	n_alignment_records	min_dist_to_cut	max_mapq
+chr4	124819845	gRNA2_19nt	chr4:124819810:I1:G	I	1	9	Ctr_1,Ctr_3,Sample_1,Sample_2,Sample_3,Sample_4,Sample_5,Sample_6,Sample_7	16	17	-35	0
+chr1	108705503	gRNA2_19nt	chr1:108705479:D1:NA	D	1	1	Ctr_3	1	1	-24	60
+chr17	82412020	gRNA1_20nt	chr17:82411995:D1:NA	D	1	1	Ctr_2	2	4	-25	60
+chr4	124819845	gRNA2_19nt	chr4:124819873:D1:NA	D	1	1	Sample_4	1	2	28	60
