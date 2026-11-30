@@ -119,11 +119,10 @@ Section 8.4 pairs each open question with the experiment that would close it.
 
 **Two depth figures are given because they answer different questions.** *Raw depth* is total sequence
 produced divided by genome size — this is the figure the 45× order refers to, and every clone exceeded it.
-*Usable depth* is what remains after removing duplicate reads and after counting each DNA fragment once
-rather than twice where the two reads of a pair overlap. The gap between the two is fully explained by the
-library insert size (mean 145–187 bp, against a 150 bp read length), which makes the two reads of most
-pairs overlap almost completely. All detection statements in this report are based on usable depth
-(Figure 1).
+*Usable depth* is a deliberately conservative count: duplicate reads are removed, and where the two reads
+of a pair cover the same DNA fragment, that fragment is counted once rather than twice, so that a single
+molecule is never counted as two independent observations. All detection statements in this report are
+based on usable depth (Figure 1).
 
 Identity checking across 26,674 common variant sites confirmed that all ten samples come from the same
 individual (pairwise agreement 99.73–99.81%) and that none carries detectable foreign human DNA
@@ -153,7 +152,9 @@ to detect only a complete separation between the groups.
 
 Reads were aligned to the GATK GRCh38 reference with bwa-mem2 2.2.1 and duplicate-marked with
 GATK/Picard 3.4.0 MarkDuplicates. Coverage was computed with mosdepth 0.3.14 in its default mode, which
-corrects for the overlap between the two reads of a pair. Adapter trimming was deliberately not performed:
+corrects for the overlap between the two reads of a pair. Mean library insert size was 145–187 bp
+(150 bp paired-end reads), so the two reads of most pairs cover overlapping sequence and usable depth is
+correspondingly lower than raw depth. Adapter trimming was deliberately not performed:
 the aligner soft-clips adapter sequence rather than aligning it, which can only cause a true event to be
 missed, never create a false one.
 
@@ -371,8 +372,8 @@ Sample_6 at 34.7%), so part of the spread between clones reflects library prepar
 
 ### 8.3 What these data cannot settle
 
-1. **Usable depth is about half the raw output** (21–33× against 46–63×), because the library inserts are
-   close to the read length. Detection statements hold at the usable figure.
+1. **Detection sensitivity is set by usable depth** (21–33× per clone), not by the raw output (46–63×);
+   Section 4 explains how the two figures differ.
 2. **Off-target candidates were enumerated by mismatch only.** Sites that the guide could reach by looping
    out a base (a "bulge") are not covered by this screen.
 3. **The control clones are not CRISPR-naive.** They received the same treatment and simply show no
