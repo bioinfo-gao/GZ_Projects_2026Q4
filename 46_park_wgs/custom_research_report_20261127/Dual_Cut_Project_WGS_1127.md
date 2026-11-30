@@ -230,10 +230,12 @@ intended site, recovered by all three spacer versions as required). Median cover
 | Signal in control clones only                          |   1   |
 
 The smallest p-value across all 1,584 sites was 0.18; with seven edited and three control clones the
-smallest value obtainable is 0.008, so nothing approached significance. The seven edited-only sites —
-seven guide–locus combinations falling at six distinct positions — were then examined read by read, in two
-separate layers of evidence: the 395 reads whose soft-clipped ends mark a possible break, and, separately,
-every insertion and deletion written into the alignments themselves (24 such reads out of the 5,559
+smallest value obtainable is 0.008, so nothing approached significance. The seven candidate positions at
+which signal appeared in edited clones only — seven guide–position pairs falling at six distinct loci,
+since one locus on chromosome 2 is reached by both the 19 nt and the 20 nt version of gRNA2 — were then
+examined read by read, in two separate layers of evidence: the 395 reads whose soft-clipped ends mark a
+possible break, and, separately, every insertion and deletion written into the
+alignments themselves (24 such reads out of the 5,559
 covering these loci).
 
 **Only one indel is shared between clones, and it is a mapping artifact rather than a repair product.**
@@ -358,6 +360,7 @@ Sample_6 at 34.7%), so part of the spread between clones reflects library prepar
 | Sample_5 carries two different events, not two deletions | `on_target/indels_near_cutsites.tsv`                                                    |
 | Sample_6 is contaminated at the target locus             | `on_target/ontarget_summary.tsv`, column `reads_in_window`                            |
 | No off-target cutting                                    | `off_target/offtarget_evidence_n10.tsv`, `off_target/treated_only_sites_reads.tsv`    |
+| The one clone-shared indel is an artifact, not a repair product | `off_target/offtarget_indel_recurrence_n10.tsv` (how many clones share each indel), `off_target/offtarget_indel_records_n10.tsv` (the individual reads, with mapping quality and alignment flags), `off_target/offtarget_indel_window_audit_n10.tsv` (reads examined and excluded per clone and position) |
 | The five pseudogene sites were covered and negative      | `off_target/paired_cut_offtargets_n10.tsv`                                              |
 | No new vector integration                                | `vector/stage3_summary.json`, `vector/integration_sharing_n10.tsv`                    |
 | No backbone is integrated                                | `vector/backbone_junction_crosscheck.tsv` (backbone vs cassette junctions per clone)    |
