@@ -227,11 +227,22 @@ intended site, recovered by all three spacer versions as required). Median cover
 | Control clones only                                    |   1   |
 
 The smallest p-value across all 1,584 sites was 0.18; with seven edited and three control clones the
-smallest value obtainable is 0.008, so nothing approached significance. The seven edited-only sites were
-examined read by read (395 supporting reads in total): **in no case did the same indel appear in more than
-one clone**, which is the pattern a real cut site produces. All seven carry four mismatches to the guide —
-the weakest class in the candidate list. We therefore read them as clone-specific background rather than
-as off-target activity (Figure 5).
+smallest value obtainable is 0.008, so nothing approached significance. The seven edited-only sites —
+seven guide–locus combinations falling at six distinct positions — were then examined read by read, in two
+separate layers of evidence: the 395 reads whose soft-clipped ends mark a possible break, and, separately,
+every insertion and deletion written into the alignments themselves (24 such reads out of the 5,559
+covering these loci).
+
+**Only one indel is shared between clones, and it is a mapping artifact rather than a repair product.**
+At chr4:124,819,810 — 35 bp from the predicted cut site — a 1 bp insertion (G) is carried by nine of the
+ten clones, Ctr_1 and Ctr_3 included, which makes it background by the definition used above. All of its
+reads carry mapping quality 0, appear only as supplementary alignments, and anchor on 8 bp of matching
+sequence flanked by long soft clips: the hallmarks of a placement error, not of repair. The three
+remaining indels were each confined to a single clone (one each in Ctr_2, Ctr_3 and Sample_4). A genuine
+cut site produces the opposite pattern — the same repair product recurring across independently derived
+clones, as the intended site does. All seven carry four mismatches to the guide — the weakest class in the
+candidate list. We therefore read them as clone-specific background rather than as off-target activity
+(Figure 5).
 
 Because your experiment uses two guides, we also asked whether the pair could act together anywhere else.
 Across the genome there are only **six** places where a gRNA1 and a gRNA2 match site lie 50–500 bp apart:
@@ -331,7 +342,7 @@ Sample_6 at 34.7%), so part of the spread between clones reflects library prepar
 | Sample_5          | One copy deleted + one copy with an 8 bp deletion at cut 1 |       Cut 1: 0 intact reads, 12 reads carrying an indel; cut 2: 13 intact reads       |
 | Sample_6          | Genotype not determinable from this DNA preparation        |          19,620 reads in the window; depth rises inside the deleted interval          |
 | Sample_7          | Both copies deleted                                        |       Fractions 1.00/1.00, 22 junction reads, 0 intact reads at either cut site       |
-| All ten           | No off-target cutting detected                             | 1,584 candidates, smallest p = 0.18, no recurrent indel among the 7 edited-only sites |
+| All ten           | No off-target cutting detected                             | 1,584 candidates, smallest p = 0.18; the one clone-shared indel is a MAPQ 0 artifact also present in controls |
 | All ten           | No new vector integration detected                         |             Backbone 0.00 copies; the 2 inherited sites present in all 10             |
 | Edited vs control | No increase in new variation                               |                     SNVs p = 0.15, indels p = 0.64, SVs p = 0.38                     |
 
