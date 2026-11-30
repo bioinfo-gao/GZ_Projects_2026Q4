@@ -56,15 +56,16 @@ fi
 say "=== 硬断言 ==="
 fail=0
 chk(){ if eval "$2"; then echo "  ✓ $1"; else echo "  ✗ $1"; fail=1; fi; }
-EN=$OUT/$STEM$NEW_MMDD.md; CN=$OUT/${STEM}${NEW_MMDD}_CN.md
+EN=$OUT/$STEM$NEW_MMDD.md
 NEW_ISO="${NEW_DATE:0:4}-${NEW_DATE:4:2}-${NEW_DATE:6:2}"
 
-chk "三处日期一致 · EN（目录 $NEW_DATE / 文件名 $NEW_MMDD / 正文 Report Date）" \
+chk "三处日期一致（目录 $NEW_DATE / 文件名 $NEW_MMDD / 正文 Report Date）" \
     "grep -q '^\*\*Report Date:\*\* $NEW_ISO' '$EN'"
-chk "三处日期一致 · CN" "grep -q '^\*\*Report Date:\*\* $NEW_ISO' '$CN'"
-chk "顶层 .md 恰好 2 个（EN + CN，刻意并存）" "[[ \$(ls '$OUT'/*.md | wc -l) -eq 2 ]]"
-chk "两份报告里无旧日期残留 $SRC_MMDD" \
-    "[[ \$(grep -l '$STEM$SRC_MMDD\|Report Date:\*\* ${SRC_DATE:0:4}-${SRC_DATE:4:2}-${SRC_DATE:6:2}' '$EN' '$CN' 2>/dev/null | wc -l) -eq 0 ]]"
+chk "顶层 .md 恰好 1 个（只放英文版）" "[[ \$(ls '$OUT'/*.md | wc -l) -eq 1 ]]"
+chk "报告里无旧日期残留 $SRC_MMDD" \
+    "[[ \$(grep -l '$STEM$SRC_MMDD\|Report Date:\*\* ${SRC_DATE:0:4}-${SRC_DATE:4:2}-${SRC_DATE:6:2}' '$EN' 2>/dev/null | wc -l) -eq 0 ]]"
+chk "交付目录内 0 个中文文件（MultiQC 自带 HTML 豁免）" \
+    "python3 '$P/scripts/36_delivery_strip_chinese.py' --check-only '$NEW_DATE' >/dev/null"
 chk "figures/ 7 张 PDF" "[[ \$(ls '$OUT'/figures/*.pdf | wc -l) -eq 7 ]]"
 chk "figures/ 无 PNG" "[[ \$(ls '$OUT'/figures/*.png 2>/dev/null | wc -l) -eq 0 ]]"
 chk "交付包内无 .rds" "[[ \$(find -L '$OUT' -name '*.rds' | wc -l) -eq 0 ]]"

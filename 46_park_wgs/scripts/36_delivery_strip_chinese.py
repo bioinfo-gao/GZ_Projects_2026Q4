@@ -19,7 +19,10 @@
 import csv, json, os, re, sys
 
 CJK = re.compile(r"[一-鿿　-〿！-～]")
-YMD = sys.argv[1] if len(sys.argv) > 1 else sys.exit("用法: 36_delivery_strip_chinese.py YYYYMMDD")
+# --check-only：只跑末尾的全目录扫描,不改任何文件（供 35_cut_delivery_date.sh 当断言用）
+args = [a for a in sys.argv[1:] if a != "--check-only"]
+CHECK_ONLY = "--check-only" in sys.argv[1:]
+YMD = args[0] if args else sys.exit("用法: 36_delivery_strip_chinese.py [--check-only] YYYYMMDD")
 P = "/home/gao/projects_2026Q4/46_park_wgs"
 DEL = f"{P}/custom_research_report_{YMD}"
 # MultiQC 自带导出：第三方 JS 里的中文月份正则,不是我们写入的内容
@@ -156,15 +159,16 @@ def do_json(rel, s6_sample=False):
     changed.append((rel, 0 if txt == before else 1))
 
 
-do_tsv("on_target/ontarget_summary.tsv", sample_col="sample", s6=True)
-do_tsv("on_target/calibration_vs_client_corrected.tsv")
-do_tsv("on_target/filter_impact_audit.tsv")
-do_tsv("copy_number/chr12p_baf_crosscheck.tsv")
-do_json("on_target/ontarget_summary.json", s6_sample=True)
-do_json("copy_number/verdict.json")
-do_json("vector/junction_fixedness_summary.json")
-do_json("variants/stage4d_summary.json")
-do_json("variants/private_sv_summary.json")
+if not CHECK_ONLY:
+    do_tsv("on_target/ontarget_summary.tsv", sample_col="sample", s6=True)
+    do_tsv("on_target/calibration_vs_client_corrected.tsv")
+    do_tsv("on_target/filter_impact_audit.tsv")
+    do_tsv("copy_number/chr12p_baf_crosscheck.tsv")
+    do_json("on_target/ontarget_summary.json", s6_sample=True)
+    do_json("copy_number/verdict.json")
+    do_json("vector/junction_fixedness_summary.json")
+    do_json("variants/stage4d_summary.json")
+    do_json("variants/private_sv_summary.json")
 
 for rel, n in changed:
     print(f"  {rel}: {n} 处替换")
