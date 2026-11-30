@@ -427,7 +427,6 @@ Sample_6 at 34.7%), so part of the spread between clones reflects library prepar
 | Folder                           | Contents                                                                                                                                                              |
 | :------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Dual_Cut_Project_WGS_1130.md` | This report — the entry point; every other file below is referenced from this section                                                                                |
-| `Dual_Cut_Project_WGS_1130_CN.md` | A Chinese-language version of this report, with the same content                                                                                                  |
 | `figures/`                     | Figures 1–7 (PDF)                                                                                                                                                    |
 | `qc/`                          | Per-clone alignment statistics, depth summaries, MultiQC report                                                                                                       |
 | `identity/`                    | Pairwise genotype agreement matrix, contamination estimates                                                                                                           |

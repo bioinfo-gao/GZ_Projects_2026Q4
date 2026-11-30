@@ -88,9 +88,23 @@ ck(actual >= listed, f"B: §9 列出但目录不存在：{listed - actual}")
 for f in set(re.findall(r"`([a-z_]+/[A-Za-z0-9_.]+)`", R)):
     ck(os.path.exists(f"{DEL}/{f}"), f"B: §8.2 引用的文件不存在：{f}")
 _mds = sorted(x for x in os.listdir(DEL) if x.endswith(".md"))
-# EN + CN 两份是刻意并存（同一内容的两种语言，不是同语言的重复副本）
-ck(_mds == [f"Dual_Cut_Project_WGS_{YMD[4:]}.md", f"Dual_Cut_Project_WGS_{YMD[4:]}_CN.md"],
-   f"B: 顶层 .md 不是 EN+CN 两份：{_mds}")
+# 交付目录只放英文版（user directive 2026-11-30：最终交付目录不应该有中文文件）；
+# 中文版留在项目 docs/ 作内部文档
+ck(_mds == [f"Dual_Cut_Project_WGS_{YMD[4:]}.md"], f"B: 顶层 .md 不是英文版 1 份：{_mds}")
+
+# D-CJK：整个交付目录不得有中文字符。MultiQC 自带 HTML 豁免（第三方 JS 的中文月份正则）
+_CJK = re.compile(r"[一-鿿　-〿！-～]")
+_EXEMPT = {"qc/MultiQC_report.html", "qc/multiqc/P46_stage0_multiqc.html"}
+_cjk_bad = []
+for _root, _, _fs in os.walk(DEL):
+    for _fn in _fs:
+        _p = os.path.join(_root, _fn)
+        _rel = os.path.relpath(_p, DEL)
+        if _rel in _EXEMPT: continue
+        try: _txt = open(_p, encoding="utf-8").read()
+        except (UnicodeDecodeError, OSError): continue
+        if _CJK.search(_txt): _cjk_bad.append(_rel)
+ck(not _cjk_bad, f"D: 交付目录内有中文文件：{_cjk_bad}")
 ck(len([x for x in os.listdir(f"{DEL}/figures") if x.endswith(".pdf")]) == 7, "B: 图件不是 7 张")
 ck(not [x for x in os.listdir(f"{DEL}/figures") if x.endswith(".png")], "B: figures/ 混入 PNG")
 

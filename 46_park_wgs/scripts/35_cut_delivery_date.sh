@@ -34,14 +34,24 @@ else
   cp -a "$SRC" "$OUT"
 fi
 
-# 报告文件改名 + 正文日期与自引用文件名重写（只动 .md，数据产物不碰）
-for suf in "" "_CN"; do
-  old=$OUT/$STEM$SRC_MMDD$suf.md; new=$OUT/$STEM$NEW_MMDD$suf.md
-  [[ -f "$old" ]] || { say "FATAL 报告文件缺失：$old"; exit 1; }
-  mv "$old" "$new"
-  sed -i "s/^\*\*Report Date:\*\* ${SRC_DATE:0:4}-${SRC_DATE:4:2}-${SRC_DATE:6:2}/**Report Date:** ${NEW_DATE:0:4}-${NEW_DATE:4:2}-${NEW_DATE:6:2}/" "$new"
-  sed -i "s/$STEM$SRC_MMDD/$STEM$NEW_MMDD/g" "$new"
-done
+# 英文版报告改名 + 正文日期与自引用文件名重写（只动 .md，数据产物不碰）
+EN_OLD=$OUT/$STEM$SRC_MMDD.md; EN_NEW=$OUT/$STEM$NEW_MMDD.md
+[[ -f "$EN_OLD" ]] || { say "FATAL 报告文件缺失：$EN_OLD"; exit 1; }
+mv "$EN_OLD" "$EN_NEW"
+sed -i "s/^\*\*Report Date:\*\* ${SRC_DATE:0:4}-${SRC_DATE:4:2}-${SRC_DATE:6:2}/**Report Date:** ${NEW_DATE:0:4}-${NEW_DATE:4:2}-${NEW_DATE:6:2}/" "$EN_NEW"
+sed -i "s/$STEM$SRC_MMDD/$STEM$NEW_MMDD/g" "$EN_NEW"
+
+# 中文版不进交付目录（user directive 2026-11-30：最终交付目录不应该有中文文件）——
+# 源目录若带着一份，挪到项目 docs/ 作内部文档，不删
+CN_IN_OUT=$OUT/${STEM}${SRC_MMDD}_CN.md
+if [[ -f "$CN_IN_OUT" ]]; then
+  CN_DEST=$P/docs/${STEM}${NEW_MMDD}_CN.md
+  [[ -e "$CN_DEST" ]] && { say "FATAL docs/ 已有同名中文版，拒绝覆盖：$CN_DEST"; exit 1; }
+  mv "$CN_IN_OUT" "$CN_DEST"
+  sed -i "s/^\*\*Report Date:\*\* ${SRC_DATE:0:4}-${SRC_DATE:4:2}-${SRC_DATE:6:2}/**Report Date:** ${NEW_DATE:0:4}-${NEW_DATE:4:2}-${NEW_DATE:6:2}/" "$CN_DEST"
+  sed -i "s/$STEM$SRC_MMDD/$STEM$NEW_MMDD/g" "$CN_DEST"
+  say "中文版已移出交付目录 -> $CN_DEST"
+fi
 
 say "=== 硬断言 ==="
 fail=0
