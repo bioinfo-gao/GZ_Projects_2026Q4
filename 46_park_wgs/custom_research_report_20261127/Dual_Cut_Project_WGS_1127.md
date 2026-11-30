@@ -79,8 +79,12 @@ Section 8.4 pairs each open question with the experiment that would close it.
 2. **No off-target cutting was detected.** Of 1,584 candidate sites, 1,556 showed no evidence in any
    clone; 20 showed the same low-level signal in both edited and control clones (i.e. background); 7 were
    seen only in edited clones and 1 only in a control clone. None reached statistical significance
-   (smallest p = 0.18). Read-level inspection of the 7 edited-only sites found **no instance of the same
-   indel recurring in more than one clone**, which is what a genuine cut site would produce.
+   (smallest p = 0.18). Read-level inspection of these 7 loci found **only one indel shared between
+   clones, and it is a mapping artifact rather than a repair product** — a 1 bp insertion lying 35 bp from
+   the predicted cut site, carried by control clones as well as edited ones, and supported only by
+   ambiguously placed reads (mapping quality 0, an 8 bp anchor). Every other indel at these loci was
+   confined to a single clone. A genuine cut site shows the opposite: the same repair product recurring
+   across independently derived clones, as the intended site does.
 3. **The two gRNAs can also pair up at five PPP1R2 pseudogenes elsewhere in the genome. None of them was cut.**
    All ten clones showed zero junction-spanning reads at those five sites, with 8–26 intact reads per cut
    site confirming the region was well covered.
